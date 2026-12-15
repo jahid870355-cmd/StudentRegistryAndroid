@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#155e75"><link rel="manifest" href="manifest.json">
+<title>হযরত শাহ সূফি আমানত খাঁন রহঃ সুন্নিয়া দাখিল মাদ্রাসা — শিক্ষার্থী রেজিস্ট্রি</title>
+<style>
+:root{font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#172b3a;background:#f2f6f8}*{box-sizing:border-box}body{margin:0}header{background:#155e75;color:white;padding:18px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:23px;margin:0}main{max-width:1150px;margin:22px auto;padding:0 14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat,.panel{background:white;border:1px solid #dce6eb;border-radius:13px;padding:16px}.stat b{display:block;font-size:25px;color:#0e7490}.layout{display:grid;grid-template-columns:360px 1fr;gap:14px;margin-top:14px}label{display:block;font-size:14px;margin:10px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #bdcbd3;border-radius:8px;font:inherit;background:white}button,.filebtn{border:0;border-radius:8px;padding:10px 14px;background:#0e7490;color:white;font:inherit;cursor:pointer}.secondary{background:#e5eef2;color:#16404e}.danger{background:#b42318}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:10px;border-bottom:1px solid #e4ecef;font-size:14px}th{background:#f5f9fa}.muted{color:#617580;font-size:13px}.toptools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toptools input,.toptools select{max-width:220px}.empty{text-align:center;padding:30px;color:#71818a}.hidden{display:none}@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:12px}.stat b{font-size:20px}}
+</style></head>
+<body>
+<header><div style="display:flex;align-items:center;gap:14px"><img src="madrasa-logo.jpg" alt="মাদ্রাসার লোগো" style="width:76px;height:76px;object-fit:cover;border-radius:12px;border:2px solid #d9c56b"><div><h1>হযরত শাহ সূফি আমানত খাঁন রহঃ সুন্নিয়া দাখিল মাদ্রাসা</h1><div class="muted" style="color:#d8edf2">শিক্ষার্থী রেজিস্ট্রি ব্যবস্থাপনা · শিশু শ্রেণি থেকে দাখিল দশম শ্রেণি</div></div></div><button class="secondary" onclick="installApp()">অ্যাপ ইনস্টল</button></header>
+<main>
+<section class="stats"><div class="stat">মোট শিক্ষার্থী<b id="total">০</b></div><div class="stat">বর্তমান তালিকায়<b id="shown">০</b></div><div class="stat">শ্রেণি<b>১১টি</b></div></section>
+<div class="layout">
+<section class="panel">
+<h3 id="formTitle">নতুন শিক্ষার্থী যোগ করুন</h3>
+<form id="studentForm">
+<input type="hidden" id="editId">
+<label>শিক্ষার্থীর নাম *</label><input id="name" required>
+<label>পিতার নাম</label><input id="father">
+<label>মাতার নাম</label><input id="mother">
+<label>শ্রেণি *</label><select id="className" required></select>
+<label>শাখা</label><input id="section" placeholder="যেমন: ক / খ">
+<label>রোল</label><input id="roll">
+<label>রেজিস্ট্রেশন নম্বর</label><input id="reg">
+<label>জন্মতারিখ</label><input id="dob" type="date">
+<label>লিঙ্গ</label><select id="gender"><option value="">নির্বাচন করুন</option><option>ছেলে</option><option>মেয়ে</option><option>অন্যান্য</option></select>
+<label>মোবাইল নম্বর</label><input id="phone" inputmode="tel">
+<label>ঠিকানা</label><textarea id="address" rows="2"></textarea>
+<label>ভর্তির শিক্ষাবর্ষ</label><input id="year" placeholder="যেমন: ২০২৬">
+<div class="actions"><button type="submit">সংরক্ষণ করুন</button><button type="button" class="secondary" onclick="resetForm()">ফর্ম পরিষ্কার</button></div>
+</form><p class="muted">তথ্য এই ডিভাইসের ব্রাউজারে অফলাইনে সংরক্ষিত হবে। নিয়মিত ব্যাকআপ নিন।</p>
+</section>
+<section class="panel">
+<h3>শিক্ষার্থীর তালিকা</h3>
+<div class="toptools"><input id="search" placeholder="নাম / রোল / রেজিস্ট্রেশন খুঁজুন"><select id="filterClass"><option value="">সব শ্রেণি</option></select><button class="secondary" onclick="printList()">প্রিন্ট</button></div>
+<div class="actions" style="margin:0 0 12px"><button onclick="exportBackup()">ব্যাকআপ ডাউনলোড</button><label class="filebtn">ব্যাকআপ ফিরিয়ে আনুন<input type="file" id="restoreFile" accept="application/json" class="hidden"></label><button class="secondary" onclick="exportCSV()">CSV এক্সপোর্ট</button></div>
+<div class="tablewrap"><table><thead><tr><th>নাম</th><th>শ্রেণি</th><th>রোল</th><th>রেজি. নম্বর</th><th>মোবাইল</th><th>কাজ</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty">এখনো কোনো শিক্ষার্থী যোগ করা হয়নি।</div></div>
+</section></div>
+</main>
+<script>
+const classes=["শিশু","প্রথম","দ্বিতীয়","তৃতীয়","চতুর্থ","পঞ্চম","ষষ্ঠ","সপ্তম","অষ্টম","নবম","দাখিল দশম"];
+const $=id=>document.getElementById(id);let students=[];let deferredPrompt=null;
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[+d]);
+classes.forEach(c=>{$("className").add(new Option(c,c));$("filterClass").add(new Option(c,c))});
+function load(){try{students=JSON.parse(localStorage.getItem("students_registry_v1")||"[]")}catch{students=[]}render()}
+function save(){localStorage.setItem("students_registry_v1",JSON.stringify(students));render()}
+function render(){let q=$("search").value.trim().toLowerCase(),cl=$("filterClass").value;let arr=students.filter(s=>(!cl||s.className===cl)&&Object.values(s).join(" ").toLowerCase().includes(q));$("total").textContent=bn(students.length);$("shown").textContent=bn(arr.length);$("rows").innerHTML=arr.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.className)}</td><td>${esc(s.roll||"—")}</td><td>${esc(s.reg||"—")}</td><td>${esc(s.phone||"—")}</td><td><button class="secondary" onclick="editStudent('${s.id}')">সম্পাদনা</button> <button class="danger" onclick="deleteStudent('${s.id}')">মুছুন</button></td></tr>`).join("");$("empty").style.display=arr.length?"none":"block"}
+function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function resetForm(){$("studentForm").reset();$("editId").value="";$("formTitle").textContent="নতুন শিক্ষার্থী যোগ করুন"}
+$("studentForm").addEventListener("submit",e=>{e.preventDefault();let id=$("editId").value||crypto.randomUUID();let s={id};["name","father","mother","className","section","roll","reg","dob","gender","phone","address","year"].forEach(k=>s[k]=$(k).value.trim());let i=students.findIndex(x=>x.id===id);if(i<0)students.push(s);else students[i]=s;save();resetForm()});
+function editStudent(id){let s=students.find(x=>x.id===id);if(!s)return;Object.keys(s).forEach(k=>{if($(k))$(k).value=s[k]});$("editId").value=id;$("formTitle").textContent="শিক্ষার্থীর তথ্য সম্পাদনা";window.scrollTo({top:0,behavior:"smooth"})}
+function deleteStudent(id){if(confirm("এই শিক্ষার্থীর তথ্য মুছে ফেলবেন?")){students=students.filter(s=>s.id!==id);save()}}
+$("search").addEventListener("input",render);$("filterClass").addEventListener("change",render);
+function download(name,content,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function exportBackup(){download("student-registry-backup.json",JSON.stringify({version:1,exportedAt:new Date().toISOString(),students},null,2),"application/json")}
+$("restoreFile").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),a=Array.isArray(d)?d:d.students;if(!Array.isArray(a))throw Error();if(confirm("বর্তমান তথ্যের সঙ্গে ব্যাকআপের তথ্য যোগ করবেন?")){let ids=new Set(students.map(x=>x.id));a.forEach(s=>{if(!ids.has(s.id))students.push(s)});save();alert("ব্যাকআপের তথ্য যোগ হয়েছে।")}}catch{alert("ব্যাকআপ ফাইলটি সঠিক নয়।")}e.target.value=""});
+function exportCSV(){let keys=["name","father","mother","className","section","roll","reg","dob","gender","phone","address","year"];let csv=[keys.join(","),...students.map(s=>keys.map(k=>'"'+String(s[k]||"").replace(/"/g,'""')+'"').join(","))].join("\n");download("students.csv","\uFEFF"+csv,"text/csv;charset=utf-8")}
+function printList(){let w=open("","_blank");w.document.write("<meta charset='utf-8'><h2>শিক্ষার্থীর তালিকা</h2>"+$("rows").parentElement.outerHTML);w.document.close();w.print()}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});async function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else alert("ইনস্টল সুবিধার জন্য অ্যাপটি HTTPS ওয়েবসাইটে প্রকাশ করতে হবে।")}
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});load();
+</script></body></html>

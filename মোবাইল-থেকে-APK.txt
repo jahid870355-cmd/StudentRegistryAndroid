@@ -1,0 +1,19 @@
+শুধু Android মোবাইল দিয়ে APK তৈরি করার নির্দেশনা
+
+এই প্রজেক্টের APK সরাসরি ZIP-এর ভেতরে নেই। GitHub Actions ব্যবহার করে বিনামূল্যে অনলাইনে APK build করা যাবে।
+
+ধাপ:
+1. মোবাইলের Chrome-এ https://github.com খুলে একটি অ্যাকাউন্ট তৈরি/লগইন করুন।
+2. + > New repository নির্বাচন করে নাম দিন StudentRegistryAndroid এবং Public বা Private যেকোনোটি রাখুন।
+3. Create repository করুন।
+4. Add file > Upload files নির্বাচন করুন। ZIP আগে ফোনে Extract করুন, তারপর প্রজেক্টের ভেতরের সব ফাইল ও ফোল্ডার (বিশেষ করে .github ফোল্ডারসহ) আপলোড করুন। GitHub-এর মোবাইল ওয়েবসাইটে ফোল্ডার আপলোড সুবিধা না দেখালে Chrome-এর Desktop site চালু করুন।
+5. Commit changes করুন।
+6. Repository-এর Actions ট্যাবে যান। “Build Android APK” workflow নির্বাচন করে Run workflow চাপুন।
+7. Build সফল হলে workflow run খুলুন, নিচে Artifacts থেকে madrasa-student-registry-apk ডাউনলোড করুন।
+8. ZIP extract করে app-debug.apk ইনস্টল করুন।
+
+নিরাপত্তা:
+- GitHub-এ শিক্ষার্থীদের বাস্তব ব্যক্তিগত তথ্য আপলোড করবেন না; শুধু source code থাকবে।
+- APK ইনস্টল করার আগে নিজের তৈরি project-এর build artifact কিনা যাচাই করুন।
+- এটি debug APK; জনসাধারণের ব্যবহারের আগে release signing, তথ্য সুরক্ষা ও ব্যাকআপ ব্যবস্থা উন্নত করা প্রয়োজন।
+- এই সংস্করণে PC ও মোবাইলের স্বয়ংক্রিয় Sync নেই। ডিভাইসভিত্তিক তথ্য ও ম্যানুয়াল JSON ব্যাকআপ আছে।
